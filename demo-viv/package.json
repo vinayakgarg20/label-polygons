@@ -1,0 +1,18 @@
+{
+  "name": "label-polygons-viv-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5189 --strictPort",
+    "dev:slide": "vite --port 5189 --strictPort --mode slide",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@hms-dbmi/viv": "^0.23.0",
+    "earcut": "^3.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^5.4.21",
+    "zarrita": "^0.5.4"
+  }
+}
