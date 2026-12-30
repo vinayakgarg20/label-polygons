@@ -39,17 +39,18 @@ const tracer = new LabelTracer();
 const polygons = await tracer.trace(mask, width, height);
 
 // join tiles and prepare the deck.gl data there too
-const { polygons, fills } = await tracer.stitch(tiles);
+const slide = await tracer.stitch(tiles); // slide.polygons, slide.fills
 ```
 
 With deck.gl 9.1 or later:
 
 ```js
+import { SolidPolygonLayer } from "@deck.gl/layers";
 import { toDeckPolygons } from "label-polygons/deck";
 import { LabelOutlineLayer } from "label-polygons/outline-layer";
 
-new SolidPolygonLayer({ data: toDeckPolygons(polygons), _normalize: false, pickable: true });
-new LabelOutlineLayer({ polygons, color: [255, 220, 0], width: 1 });
+new SolidPolygonLayer({ id: "cells", data: toDeckPolygons(polygons), _normalize: false, pickable: true });
+new LabelOutlineLayer({ id: "outlines", polygons, color: [255, 220, 0], width: 1 });
 // a picked index is a polygon: polygons.labels[index]
 ```
 
@@ -58,6 +59,8 @@ new LabelOutlineLayer({ polygons, color: [255, 220, 0], width: 1 });
 For a mask that comes in tiles, trace each with its position and join the cells cut by tile edges:
 
 ```js
+import { stitchTiles, traceLabels } from "label-polygons";
+
 const tiles = crops.map(({ data, x, y, width, height }) => ({
   polygons: traceLabels(data, width, height, { origin: [x, y] }),
   x, y, width, height,
